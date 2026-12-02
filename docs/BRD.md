@@ -539,6 +539,16 @@ Unauthorized users cannot access another user's financial information.
 Important financial activities are recorded in audit logs.
 
 Core business rules are covered by automated tests.
+# Ledger Flow will expose some endpoints:
+HTTP Method	Endpoint	Purpose
+POST	/api/users/register	Register a user
+POST	/api/users/login	Log in
+GET	/api/users/{id}	Get user profile
+PUT	/api/users/{id}	Update profile
+GET	/api/accounts	Retrieve accounts
+POST	/api/accounts	Create an account
+GET	/api/transactions	Retrieve transactions
+POST	/api/transactions	Record a transaction
 
 ## Methods for each Entity
 ## 1.User
@@ -546,3 +556,5 @@ Core business rules are covered by automated tests.
 RegisterAsync() --> checks whether the email exists, the password is hashed, and saves a new user
 LoginAsync() --> finds the user by email and verifies the password
 updateUserAsync() --> update profile's First and last names
+ChangePassword() --> change profile's password
+GetProfile() --> to view the user's info 
